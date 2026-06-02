@@ -1,2 +1,2 @@
 # Truth.AuditorV1
-AQ.Ab8RN6KwBcHDUY_w92vcDXs5T1GSIn6GzumfxTuhbF2hSlhCGg
+A free, open source content credibility auditor. Detects scams, manipulation, AI authorship, and scores truth — for anyone.
