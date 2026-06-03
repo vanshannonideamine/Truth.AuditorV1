@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Truth Audit">
+<meta name="theme-color" content="#0d0d0d">
+<title>Truth.Audit — Know Before You Act</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0d;
+  --card: #161616;
+  --card2: #1e1e1e;
+  --border: #2a2a2a;
+  --border2: #333;
+  --accent: #c8ff57;
+  --accent-dim: rgba(200,255,87,0.12);
+  --red: #ff4f4f;
+  --red-dim: rgba(255,79,79,0.1);
+  --yellow: #ffc84a;
+  --yellow-dim: rgba(255,200,74,0.1);
+  --green: #4fff9a;
+  --green-dim: rgba(79,255,154,0.1);
+  --blue: #4fb8ff;
+  --text: #f2f2f2;
+  --text2: #999;
+  --text3: #555;
+  --r: 20px;
+  --r-sm: 12px;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 52px 24px 36px;
+  text-align: center;
+  position: relative;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(200,255,87,0.2);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.pulse-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  animation: blink 2s ease infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity:1; }
+  50% { opacity:0.3; }
+}
+
+.hero-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 42px;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 14px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--text2);
+  line-height: 1.6;
+  font-weight: 300;
+  max-width: 320px;
+  margin: 0 auto 32px;
+}
+
+/* ── INPUT SECTION ── */
+.input-section {
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+
+.input-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+
+.big-textarea {
+  width: 100%;
+  background: var(--card);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--r);
+  padding: 20px;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  min-height: 160px;
+  transition: border-color 0.25s;
+  -webkit-appearance: none;
+}
+
+.big-textarea:focus { border-color: var(--accent); }
+.big-textarea::placeholder { color: var(--text3); font-weight: 300; }
+
+/* OR divider */
+.or-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0;
+  padding: 0 4px;
+}
+
+.or-line { flex:1; height:1px; background: var(--border); }
+.or-text { font-size: 12px; color: var(--text3); font-weight: 500; }
+
+/* Image upload */
+.upload-btn {
+  width: 100%;
+  background: var(--card);
+  border: 1.5px dashed var(--border2);
+  border-radius: var(--r);
+  padding: 22px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+  -webkit-appearance: none;
+}
+
+.upload-btn input[type=file] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.upload-btn:active, .upload-btn.dragover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.upload-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.upload-copy { text-align: left; }
+
+.upload-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.upload-sub {
+  font-size: 12px;
+  color: var(--text3);
+  font-weight: 300;
+}
+
+.preview-wrap {
+  display: none;
+  margin-top: 14px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  position: relative;
+}
+
+.preview-img {
+  width: 100%;
+  display: block;
+  border-radius: var(--r-sm);
+}
+
+.preview-clear {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: rgba(0,0,0,0.7);
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+/* ── EXAMPLE ── */
+.example-row {
+  padding: 0 20px;
+  margin-bottom: 24px;
+}
+
+.example-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.example-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.chip:active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+/* ── BIG BUTTON ── */
+.cta-wrap { padding: 0 20px 32px; }
+
+.audit-btn {
+  width: 100%;
+  background: var(--accent);
+  color: #0d0d0d;
+  border: none;
+  border-radius: var(--r);
+  padding: 20px 24px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  -webkit-appearance: none;
+}
+
+.audit-btn:active { transform: scale(0.97); opacity: 0.9; }
+.audit-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+.btn-icon { font-size: 22px; }
+
+/* ── LOADING ── */
+.loading-screen {
+  display: none;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.loading-screen.active { display: block; }
+
+.loading-spinner {
+  width: 52px; height: 52px;
+  border: 3px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+  margin: 0 auto 24px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-headline {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.loading-sub {
+  font-size: 14px;
+  color: var(--text2);
+  font-weight: 300;
+  animation: fadepulse 1.8s ease infinite;
+}
+
+@keyframes fadepulse {
+  0%,100%{opacity:0.5;} 50%{opacity:1;}
+}
+
+.loading-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 24px auto 0;
+  max-width: 200px;
+  overflow: hidden;
+}
+
+.loading-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  width: 0;
+  transition: width 0.5s ease;
+}
+
+/* ── RESULTS ── */
+.results-section {
+  display: none;
+  padding: 0 20px 60px;
+  animation: riseUp 0.5s ease both;
+}
+
+.results-section.active { display: block; }
+
+@keyframes riseUp {
+  from { opacity:0; transform: translateY(20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* Verdict card */
+.verdict-card {
+  border-radius: var(--r);
+  padding: 28px 24px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.verdict-card.green { background: var(--green-dim); border: 1.5px solid rgba(79,255,154,0.25); }
+.verdict-card.yellow { background: var(--yellow-dim); border: 1.5px solid rgba(255,200,74,0.3); }
+.verdict-card.red { background: var(--red-dim); border: 1.5px solid rgba(255,79,79,0.3); }
+
+.verdict-emoji { font-size: 44px; display: block; margin-bottom: 14px; }
+
+.verdict-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.green .verdict-status { color: var(--green); }
+.yellow .verdict-status { color: var(--yellow); }
+.red .verdict-status { color: var(--red); }
+
+.verdict-headline {
+  font-family: 'Instrument Serif', serif;
+  font-size: 26px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  letter-spacing: -0.3px;
+}
+
+.verdict-body {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* Worth it */
+.worth-card {
+  background: var(--card);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--r);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.worth-big { font-size: 40px; flex-shrink: 0; }
+
+.worth-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 5px;
+}
+
+.worth-answer {
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.worth-answer.yes { color: var(--green); }
+.worth-answer.no { color: var(--red); }
+.worth-answer.maybe { color: var(--yellow); }
+
+.worth-reason {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 4px;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* Scores strip */
+.scores-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.score-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.score-number {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.s-high { color: var(--green); }
+.s-mid { color: var(--yellow); }
+.s-low { color: var(--red); }
+
+.score-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+/* SCAM alert */
+.scam-banner {
+  background: var(--red-dim);
+  border: 2px solid rgba(255,79,79,0.4);
+  border-radius: var(--r);
+  padding: 22px 20px;
+  margin-bottom: 16px;
+}
+
+.scam-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.scam-icon-big { font-size: 24px; }
+
+.scam-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--red);
+  letter-spacing: -0.2px;
+}
+
+.scam-desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 12px;
+  font-weight: 300;
+}
+
+.scam-flags { display: flex; flex-direction: column; gap: 7px; }
+
+.scam-flag {
+  font-size: 13px;
+  color: #ff8080;
+  display: flex;
+  gap: 8px;
+  line-height: 1.4;
+  align-items: flex-start;
+}
+
+.scam-flag::before { content: '›'; font-size: 16px; flex-shrink: 0; line-height: 1.2; }
+
+/* Detail cards */
+.detail-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 22px 20px;
+  margin-bottom: 12px;
+}
+
+.detail-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.detail-emoji { font-size: 20px; }
+
+.detail-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+}
+
+.pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 100px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.pill-green { background: var(--green-dim); color: var(--green); }
+.pill-yellow { background: var(--yellow-dim); color: var(--yellow); }
+.pill-red { background: var(--red-dim); color: var(--red); }
+.pill-blue { background: rgba(79,184,255,0.12); color: var(--blue); }
+
+.detail-body {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* Action box */
+.action-card {
+  background: var(--accent-dim);
+  border: 1.5px solid rgba(200,255,87,0.2);
+  border-radius: var(--r);
+  padding: 22px 20px;
+  margin-bottom: 20px;
+}
+
+.action-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.action-icon { font-size: 20px; }
+
+.action-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.action-body {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+/* Reset */
+.reset-btn {
+  width: 100%;
+  background: none;
+  border: 1.5px solid var(--border2);
+  border-radius: var(--r);
+  padding: 18px;
+  color: var(--text3);
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 32px;
+  -webkit-appearance: none;
+}
+
+.reset-btn:active { border-color: var(--text2); color: var(--text2); }
+
+/* ── ADD TO PHONE ── */
+.phone-section {
+  padding: 0 20px 40px;
+}
+
+.phone-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px 20px;
+}
+
+.phone-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.phone-sub {
+  font-size: 13px;
+  color: var(--text2);
+  font-weight: 300;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.phone-steps { display: flex; flex-direction: column; gap: 14px; }
+
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid rgba(200,255,87,0.25);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step-text {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.step-text strong { color: var(--text); font-weight: 600; }
+
+.os-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.os-tab {
+  flex: 1;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text3);
+  cursor: pointer;
+  transition: all 0.2s;
+  -webkit-appearance: none;
+}
+
+.os-tab.active {
+  background: var(--accent-dim);
+  border-color: rgba(200,255,87,0.3);
+  color: var(--accent);
+}
+
+.os-content { display: none; }
+.os-content.active { display: block; }
+
+/* Error */
+.error-toast {
+  background: var(--red-dim);
+  border: 1px solid rgba(255,79,79,0.3);
+  border-radius: var(--r-sm);
+  padding: 16px 20px;
+  margin: 0 20px 16px;
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+  display: none;
+  font-weight: 300;
+}
+
+.error-toast.active { display: block; }
+.error-toast strong { color: var(--red); display: block; margin-bottom: 4px; font-weight: 700; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 0 24px 48px;
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* Divider */
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 32px 20px;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <div class="pulse-dot"></div>
+    Free · No Signup · Instant
+  </div>
+  <h1 class="hero-title">Is it real,<br>or is it <em>BS?</em></h1>
+  <p class="hero-sub">Paste any message, email, job offer, or news story. We'll tell you if it's legit — in plain English.</p>
+</div>
+
+<!-- INPUT -->
+<div class="input-section">
+  <div class="input-label">Paste it here</div>
+  <textarea
+    class="big-textarea"
+    id="textInput"
+    placeholder="Paste the message, article, email, job offer, or anything you want to check..."
+    rows="6"
+  ></textarea>
+
+  <div class="or-row">
+    <div class="or-line"></div>
+    <div class="or-text">OR</div>
+    <div class="or-line"></div>
+  </div>
+
+  <!-- Image upload -->
+  <div class="upload-btn" id="uploadBtn">
+    <input type="file" accept="image/*" id="imageInput" onchange="handleImage(this)" />
+    <div class="upload-icon">📸</div>
+    <div class="upload-copy">
+      <div class="upload-title">Upload a Screenshot</div>
+      <div class="upload-sub">Tap to choose a photo from your phone</div>
+    </div>
+  </div>
+
+  <div class="preview-wrap" id="previewWrap">
+    <img class="preview-img" id="previewImg" alt="screenshot preview" />
+    <button class="preview-clear" onclick="clearImage()">✕</button>
+  </div>
+</div>
+
+<!-- EXAMPLES -->
+<div class="example-row">
+  <div class="example-label">Try an example</div>
+  <div class="example-chips">
+    <div class="chip" onclick="loadExample('job')">💼 Job offer</div>
+    <div class="chip" onclick="loadExample('scam')">🚨 Scam text</div>
+    <div class="chip" onclick="loadExample('news')">📰 News claim</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <button class="audit-btn" id="auditBtn" onclick="runAudit()">
+    <span class="btn-icon">🔍</span>
+    <span>Check This Now</span>
+  </button>
+</div>
+
+<!-- ERROR -->
+<div class="error-toast" id="errorToast">
+  <strong id="errorTitle">Something went wrong</strong>
+  <span id="errorMsg"></span>
+</div>
+
+<!-- LOADING -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-spinner"></div>
+  <div class="loading-headline">Checking it out...</div>
+  <div class="loading-sub" id="loadingSub">Reading the signals</div>
+  <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
+</div>
+
+<!-- RESULTS -->
+<div class="results-section" id="resultsSection"></div>
+
+<div class="section-divider"></div>
+
+<!-- ADD TO PHONE -->
+<div class="phone-section">
+  <div class="phone-card">
+    <div class="phone-title">📱 Add to Your Phone</div>
+    <div class="phone-sub">Turn this into an app on your home screen — free, no download required.</div>
+
+    <div class="os-tabs">
+      <button class="os-tab active" onclick="switchOs('iphone', this)">iPhone</button>
+      <button class="os-tab" onclick="switchOs('android', this)">Android</button>
+    </div>
+
+    <div class="os-content active" id="os-iphone">
+      <div class="phone-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Open this page in <strong>Safari</strong> (not Chrome)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Tap the <strong>Share button</strong> at the bottom (the box with an arrow pointing up)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Scroll down and tap <strong>"Add to Home Screen"</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Tap <strong>Add</strong> — done. The app icon appears on your home screen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="os-content" id="os-android">
+      <div class="phone-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Open this page in <strong>Chrome</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Tap the <strong>three dots menu</strong> (top right corner)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Tap <strong>"Add to Home screen"</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Tap <strong>Add</strong> — the icon now lives on your home screen.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Truth.Audit — Free forever. No account. No ads.<br>
+  Always use your own judgment on important decisions.
+</div>
+
+<script>
+// ─────────────────────────────────────────
+// CONFIG — paste your Gemini API key here
+// ─────────────────────────────────────────
+const GEMINI_API_KEY = 'gen-lang-client-0806884297';
+// ─────────────────────────────────────────
+
+let imageBase64 = null;
+let imageType = 'image/jpeg';
+
+// Examples
+const EXAMPLES = {
+  job: `Hi Van, I am a recruiter at DataAnnotation and I am reaching out because your profile aligns with qualities we are seeking for a consulting opportunity. DataAnnotation hires coders like you to help train AI – all from the comfort of your couch. We've already paid out over $20 million to freelancers helping us improve AI. Starting at up to $75 an hour. 100% remote. If you know Python, SQL, JavaScript, HTML, C++, or C#, we'd love to have you join. Click here to begin your free assessment.`,
+  scam: `URGENT: Your bank account has been suspended due to suspicious activity. You must verify your information immediately or your account will be permanently closed. Click here NOW: http://secure-bank-verify.xyz/login — Respond within 24 hours or lose access.`,
+  news: `Scientists at a leading university have discovered that drinking coffee cures cancer. The study, which involved 12 participants over 2 weeks, found a 100% success rate. Big Pharma is trying to suppress this information. Share this before they take it down!`
+};
+
+function loadExample(key) {
+  document.getElementById('textInput').value = EXAMPLES[key];
+  clearImage();
+  document.getElementById('textInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Image handling
+function handleImage(input) {
+  const file = input.files[0];
+  if (!file) return;
+  imageType = file.type || 'image/jpeg';
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    imageBase64 = e.target.result.split(',')[1];
+    document.getElementById('previewImg').src = e.target.result;
+    document.getElementById('previewWrap').style.display = 'block';
+    document.getElementById('uploadBtn').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearImage() {
+  imageBase64 = null;
+  document.getElementById('previewWrap').style.display = 'none';
+  document.getElementById('uploadBtn').style.display = 'flex';
+  document.getElementById('imageInput').value = '';
+}
+
+// OS tabs
+function switchOs(os, el) {
+  document.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.os-content').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('os-' + os).classList.add('active');
+}
+
+// Error
+function showError(title, msg) {
+  const t = document.getElementById('errorToast');
+  document.getElementById('errorTitle').textContent = title;
+  document.getElementById('errorMsg').textContent = msg;
+  t.classList.add('active');
+  t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function clearError() {
+  document.getElementById('errorToast').classList.remove('active');
+}
+
+// Loading
+const loadMsgs = [
+  'Reading the signals...',
+  'Checking the facts...',
+  'Sniffing out manipulation...',
+  'Looking for red flags...',
+  'Almost there...'
+];
+let loadInterval, progInterval, loadIdx = 0, prog = 5;
+
+function startLoading() {
+  const screen = document.getElementById('loadingScreen');
+  screen.classList.add('active');
+  prog = 5;
+  loadIdx = 0;
+  document.getElementById('loadingFill').style.width = '5%';
+  document.getElementById('loadingSub').textContent = loadMsgs[0];
+  loadInterval = setInterval(() => {
+    loadIdx = (loadIdx + 1) % loadMsgs.length;
+    document.getElementById('loadingSub').textContent = loadMsgs[loadIdx];
+  }, 1800);
+  progInterval = setInterval(() => {
+    prog = Math.min(88, prog + Math.random() * 9);
+    document.getElementById('loadingFill').style.width = prog + '%';
+  }, 500);
+}
+
+function stopLoading() {
+  clearInterval(loadInterval);
+  clearInterval(progInterval);
+  document.getElementById('loadingFill').style.width = '100%';
+  setTimeout(() => {
+    document.getElementById('loadingScreen').classList.remove('active');
+  }, 300);
+}
+
+// ── MAIN AUDIT ──
+async function runAudit() {
+  clearError();
+
+  const text = document.getElementById('textInput').value.trim();
+  const hasImage = !!imageBase64;
+  const hasText = !!text;
+
+  if (!hasText && !hasImage) {
+    showError('Nothing to check', 'Paste some text above, or upload a screenshot.');
+    return;
+  }
+
+  if (!GEMINI_API_KEY || GEMINI_API_KEY === 'YOUR_GEMINI_API_KEY_HERE') {
+    showError('Setup needed', 'The app needs to be configured before use. Contact the person who shared this with you.');
+    return;
+  }
+
+  const btn = document.getElementById('auditBtn');
+  btn.disabled = true;
+  document.getElementById('resultsSection').classList.remove('active');
+  document.getElementById('resultsSection').innerHTML = '';
+  startLoading();
+
+  try {
+    const data = await callGemini(text, hasImage);
+    renderResults(data);
+  } catch (err) {
+    showError('Something went wrong', err.message || 'Please try again in a moment.');
+    console.error(err);
+  } finally {
+    stopLoading();
+    btn.disabled = false;
+  }
+}
+
+// ── GEMINI CALL ──
+async function callGemini(text, hasImage) {
+  const prompt = buildPrompt(text);
+  let parts = [];
+
+  if (hasImage) {
+    parts.push({ inline_data: { mime_type: imageType, data: imageBase64 } });
+  }
+  parts.push({ text: prompt });
+
+  const body = {
+    contents: [{ parts }],
+    generationConfig: { temperature: 0.25, maxOutputTokens: 1400 }
+  };
+
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+  );
+
+  if (!res.ok) {
+    const e = await res.json().catch(() => ({}));
+    if (res.status === 400) throw new Error('Could not connect to the analysis engine. Try again.');
+    if (res.status === 429) throw new Error('Too many requests right now. Wait a moment and try again.');
+    throw new Error(e?.error?.message || 'Analysis failed. Try again.');
+  }
+
+  const json = await res.json();
+  const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!raw) throw new Error('No response received. Try again.');
+  return parseAI(raw);
+}
+
+// ── PROMPT ──
+function buildPrompt(text) {
+  const content = text
+    ? `Analyze this content: "${text}"`
+    : 'Analyze all visible text and context in the image provided.';
+
+  return `You are a truth and scam detection expert. ${content}
+
+Respond with ONLY a valid JSON object. No markdown. No explanation. Just JSON.
+
+{
+  "verdict": "SAFE" | "CAUTION" | "DANGER",
+  "overall_score": <1-10>,
+  "accuracy_score": <1-10>,
+  "credibility_score": <1-10>,
+  "worth_time": "YES" | "NO" | "MAYBE",
+  "one_line": "<punchy plain-English verdict, under 12 words>",
+  "summary": "<2-3 sentences. Plain English. What is this and should I trust it?>",
+  "worth_reason": "<One sentence on why it is or isn't worth their time.>",
+  "creator_intent": "<What does the creator want you to feel, believe, or do? Plain English, 2 sentences max.>",
+  "manipulation": "<Any manipulation tactics used — urgency, fear, flattery, fake scarcity, emotional bait. If none say: None detected.>",
+  "ai_or_human": "AI-GENERATED" | "LIKELY AI" | "MIXED" | "LIKELY HUMAN" | "HUMAN",
+  "ai_note": "<One sentence: why you think it's AI or human written.>",
+  "scam_risk": "NONE" | "LOW" | "MEDIUM" | "HIGH" | "CRITICAL",
+  "scam_flags": ["<red flag>", "<red flag>"],
+  "source_note": "<Who made this and how trustworthy are they. 1-2 plain sentences.>",
+  "what_to_do": "<Specific, direct advice. What should this person actually do right now? 2-3 sentences. No jargon.>"
+}
+
+Rules:
+- Write for a non-technical person. No jargon. Plain conversational English.
+- scam_flags = [] if scam_risk is NONE or LOW
+- Scores: 1-3=dangerous, 4-5=questionable, 6-7=okay with caution, 8-10=reliable
+- If image: read ALL visible text and analyze the full context`;
+}
+
+// ── PARSE ──
+function parseAI(raw) {
+  const clean = raw.replace(/```json|```/g, '').trim();
+  try { return JSON.parse(clean); }
+  catch {
+    const m = clean.match(/\{[\s\S]*\}/);
+    if (m) return JSON.parse(m[0]);
+    throw new Error('Could not read the analysis. Please try again.');
+  }
+}
+
+// ── SCORE COLOR ──
+function scoreClass(n) {
+  if (n >= 7) return 's-high';
+  if (n >= 4) return 's-mid';
+  return 's-low';
+}
+
+// ── AI PILL ──
+function aiPill(val) {
+  if (val === 'AI-GENERATED' || val === 'LIKELY AI') return ['pill-yellow', val];
+  if (val === 'HUMAN' || val === 'LIKELY HUMAN') return ['pill-green', val];
+  return ['pill-blue', val || 'UNKNOWN'];
+}
+
+// ── SCAM PILL ──
+function scamPill(risk) {
+  if (risk === 'CRITICAL' || risk === 'HIGH') return ['pill-red', '🚨 ' + risk + ' RISK'];
+  if (risk === 'MEDIUM') return ['pill-yellow', '⚠️ ' + risk + ' RISK'];
+  return ['pill-green', '✓ LOW RISK'];
+}
+
+// ── RENDER ──
+function renderResults(d) {
+  const sec = document.getElementById('resultsSection');
+
+  const vClass = d.verdict === 'SAFE' ? 'green' : d.verdict === 'CAUTION' ? 'yellow' : 'red';
+  const vEmoji = d.verdict === 'SAFE' ? '✅' : d.verdict === 'CAUTION' ? '⚠️' : '🚨';
+  const vLabel = d.verdict === 'SAFE' ? 'Looks Legitimate' : d.verdict === 'CAUTION' ? 'Proceed with Caution' : 'High Risk — Be Careful';
+
+  const worthClass = d.worth_time === 'YES' ? 'yes' : d.worth_time === 'NO' ? 'no' : 'maybe';
+  const worthEmoji = d.worth_time === 'YES' ? '✅' : d.worth_time === 'NO' ? '❌' : '🤔';
+  const worthLabel = d.worth_time === 'YES' ? 'Yes, worth it' : d.worth_time === 'NO' ? 'No, skip it' : 'Maybe — use caution';
+
+  const s1 = d.overall_score || 0;
+  const s2 = d.accuracy_score || 0;
+  const s3 = d.credibility_score || 0;
+
+  const [aiCls, aiLbl] = aiPill(d.ai_or_human);
+  const [scamCls, scamLbl] = scamPill(d.scam_risk);
+
+  let scamHTML = '';
+  if (d.scam_risk === 'HIGH' || d.scam_risk === 'CRITICAL' || d.scam_risk === 'MEDIUM') {
+    const flags = (d.scam_flags || []).map(f => `<div class="scam-flag">${esc(f)}</div>`).join('');
+    scamHTML = `
+    <div class="scam-banner">
+      <div class="scam-top">
+        <span class="scam-icon-big">🚨</span>
+        <span class="scam-title">Warning: Scam or Threat Detected</span>
+      </div>
+      <div class="scam-desc">Do not click any links, give personal information, or send money based on this content.</div>
+      ${flags ? `<div class="scam-flags">${flags}</div>` : ''}
+    </div>`;
+  }
+
+  sec.innerHTML = `
+    <div class="verdict-card ${vClass}">
+      <span class="verdict-emoji">${vEmoji}</span>
+      <div class="verdict-status">${vLabel}</div>
+      <div class="verdict-headline">${esc(d.one_line || '')}</div>
+      <div class="verdict-body">${esc(d.summary || '')}</div>
+    </div>
+
+    <div class="worth-card">
+      <div class="worth-big">${worthEmoji}</div>
+      <div>
+        <div class="worth-label">Worth your time?</div>
+        <div class="worth-answer ${worthClass}">${worthLabel}</div>
+        <div class="worth-reason">${esc(d.worth_reason || '')}</div>
+      </div>
+    </div>
+
+    <div class="scores-row">
+      <div class="score-box">
+        <div class="score-number ${scoreClass(s1)}">${s1}<span style="font-size:16px;font-weight:500">/10</span></div>
+        <div class="score-label">Overall</div>
+      </div>
+      <div class="score-box">
+        <div class="score-number ${scoreClass(s2)}">${s2}<span style="font-size:16px;font-weight:500">/10</span></div>
+        <div class="score-label">Accuracy</div>
+      </div>
+      <div class="score-box">
+        <div class="score-number ${scoreClass(s3)}">${s3}<span style="font-size:16px;font-weight:500">/10</span></div>
+        <div class="score-label">Credibility</div>
+      </div>
+    </div>
+
+    ${scamHTML}
+
+    <div class="detail-card">
+      <div class="detail-top">
+        <span class="detail-emoji">🎯</span>
+        <span class="detail-title">What They Want From You</span>
+      </div>
+      <div class="detail-body">${esc(d.creator_intent || '—')}</div>
+    </div>
+
+    <div class="detail-card">
+      <div class="detail-top">
+        <span class="detail-emoji">🧠</span>
+        <span class="detail-title">Manipulation Tactics</span>
+      </div>
+      <div class="detail-body">${esc(d.manipulation || 'None detected.')}</div>
+    </div>
+
+    <div class="detail-card">
+      <div class="detail-top">
+        <span class="detail-emoji">🤖</span>
+        <span class="detail-title">Written By</span>
+        <span class="pill ${aiCls}">${aiLbl}</span>
+      </div>
+      <div class="detail-body">${esc(d.ai_note || '—')}</div>
+    </div>
+
+    <div class="detail-card">
+      <div class="detail-top">
+        <span class="detail-emoji">🏢</span>
+        <span class="detail-title">Source</span>
+        <span class="pill ${scamCls}">${scamLbl}</span>
+      </div>
+      <div class="detail-body">${esc(d.source_note || '—')}</div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-top">
+        <span class="action-icon">✅</span>
+        <span class="action-title">What You Should Do</span>
+      </div>
+      <div class="action-body">${esc(d.what_to_do || '—')}</div>
+    </div>
+
+    <button class="reset-btn" onclick="resetAudit()">← Check Something Else</button>
+  `;
+
+  sec.classList.add('active');
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+function resetAudit() {
+  document.getElementById('resultsSection').classList.remove('active');
+  document.getElementById('resultsSection').innerHTML = '';
+  document.getElementById('textInput').value = '';
+  clearImage();
+  clearError();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Drag and drop on upload button
+const ub = document.getElementById('uploadBtn');
+ub.addEventListener('dragover', e => { e.preventDefault(); ub.classList.add('dragover'); });
+ub.addEventListener('dragleave', () => ub.classList.remove('dragover'));
+ub.addEventListener('drop', e => {
+  e.preventDefault();
+  ub.classList.remove('dragover');
+  const f = e.dataTransfer.files[0];
+  if (f && f.type.startsWith('image/')) {
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    document.getElementById('imageInput').files = dt.files;
+    handleImage(document.getElementById('imageInput'));
+  }
+});
+</script>
+</body>
+</html>
